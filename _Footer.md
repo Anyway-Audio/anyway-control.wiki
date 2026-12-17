@@ -1,0 +1,1 @@
+This wiki is a guide. The repository is the source of truth: if they disagree, the [README](https://github.com/TheChaseFiore/primo-mobile/blob/main/README.md) and the crate READMEs are right. Primo Mobile is licensed under the Mozilla Public License 2.0, and is independent of the OCA Alliance and the Audio Engineering Society.
