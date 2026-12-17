@@ -58,6 +58,6 @@ This project is independent. It is not affiliated with or endorsed by the OCA Al
 - Repository: <https://github.com/TheChaseFiore/primo-mobile>
 - README: [README.md](https://github.com/TheChaseFiore/primo-mobile/blob/main/README.md)
 - Security reports: [SECURITY.md](https://github.com/TheChaseFiore/primo-mobile/blob/main/SECURITY.md) (privately)
-- Licence: Mozilla Public License 2.0 (from `0.1.0-alpha.3`)
+- Licence: GNU Affero General Public License 3.0 or later from the release after `0.1.0-alpha.6`; Mozilla Public License 2.0 for `0.1.0-alpha.3` to `0.1.0-alpha.6` (MIT or Apache-2.0 before). Commercial licences: [COMMERCIAL.md](https://github.com/TheChaseFiore/primo-mobile/blob/main/COMMERCIAL.md)
 
 Draws on: [README.md](https://github.com/TheChaseFiore/primo-mobile/blob/main/README.md), [SECURITY.md](https://github.com/TheChaseFiore/primo-mobile/blob/main/SECURITY.md).

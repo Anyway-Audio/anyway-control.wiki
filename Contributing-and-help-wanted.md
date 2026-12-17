@@ -2,7 +2,7 @@
 
 ## Contributing
 
-Read [CONTRIBUTING.md](https://github.com/TheChaseFiore/primo-mobile/blob/main/CONTRIBUTING.md) first. It covers the licence (MPL 2.0), signing your commits off, not copying code from other AES70 implementations or text from the standard, and the check to run before a pull request:
+Read [CONTRIBUTING.md](https://github.com/TheChaseFiore/primo-mobile/blob/main/CONTRIBUTING.md) first. It covers the licence (AGPL-3.0-or-later from the release after 0.1.0-alpha.6; MPL 2.0 before), the contributor licence agreement ([CLA.md](https://github.com/TheChaseFiore/primo-mobile/blob/main/CLA.md), signed once by adding your GitHub login to `CLA-SIGNATURES`), signing your commits off, not copying code from other AES70 implementations or text from the standard, and the check to run before a pull request:
 
 ```
 scripts/check.sh
