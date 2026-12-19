@@ -1,6 +1,6 @@
 # Use the controller crate
 
-`aes70-controller` is the controller side of AES70 in Rust. It is `no_std` (with `alloc`) and has no networking of its own. `aes70-net` runs it over TCP with tokio.
+`anyway-control-client` is the controller side of AES70 in Rust. It is `no_std` (with `alloc`) and has no networking of its own. `anyway-control-net` runs it over TCP with tokio.
 
 It is early. The crate's README has a "What is not there" section. Read it before relying on it.
 
@@ -16,16 +16,16 @@ It is early. The crate's README has a "What is not there" section. Read it befor
 Add the crates:
 
 ```
-cargo add aes70-controller@=0.1.0-alpha.6
-cargo add aes70-net@=0.1.0-alpha.6 --features controller
+cargo add anyway-control-client@=0.1.0-alpha.10
+cargo add anyway-control-net@=0.1.0-alpha.10 --features controller
 ```
 
-This example is from the `aes70-net` README. It connects, sets a gain and watches it:
+This example is from the `anyway-control-net` README. It connects, sets a gain and watches it:
 
 ```rust
-use aes70_controller::generated::{events::oca_gain, OcaGainProxy};
-use aes70_controller::Limits;
-use aes70_net::controller::{connect_tcp, Client};
+use anyway_control_client::generated::{events::oca_gain, OcaGainProxy};
+use anyway_control_client::Limits;
+use anyway_control_net::controller::{connect_tcp, Client};
 
 let client = connect_tcp("192.0.2.10:65000", Limits::default()).await?;
 let gain: OcaGainProxy<Client> = client.object(gain_ono);
@@ -36,15 +36,15 @@ while let Some(value) = changes.next().await {
 }
 ```
 
-`gain_ono` is the object number of the gain. Find it with `oca tree` or from the mirror.
+`gain_ono` is the object number of the gain. Find it with `anyway-control tree` or from the mirror.
 
 ## The live mirror
 
-`aes70_net::controller::mirror_tcp` (or `mirror`, over any stream) runs a mirror on a tokio runtime. Its `MirrorHandle` has `set_waker`, `take_changes`, `read` and `set`. The mirror reconnects by itself.
+`anyway_control_net::controller::mirror_tcp` (or `mirror`, over any stream) runs a mirror on a tokio runtime. Its `MirrorHandle` has `set_waker`, `take_changes`, `read` and `set`. The mirror reconnects by itself.
 
 ## Over a WebSocket
 
-With the `websocket` feature of `aes70-net`, `connect_ws("ws://host[:port]/", limits)` and `mirror_ws` do the same to a device's web listener. The client sends no `Origin`, and the device checks the `Host` it sends, so use a private or loopback address or a `.local` name.
+With the `websocket` feature of `anyway-control-net`, `connect_ws("ws://host[:port]/", limits)` and `mirror_ws` do the same to a device's web listener. The client sends no `Origin`, and the device checks the `Host` it sends, so use a private or loopback address or a `.local` name.
 
 ## Any byte stream
 
@@ -52,10 +52,10 @@ With the `websocket` feature of `aes70-net`, `connect_ws("ws://host[:port]/", li
 
 ## In a web page
 
-See [Control it from the web page](Control-it-from-the-web-page) and the `aes70-web` crate.
+See [Control it from the web page](Control-it-from-the-web-page) and the `anyway-control-web` crate.
 
 ## What it has been checked against
 
-The controller has been checked against `aes70-device`, and read-only with `oca` against the public AES70 test devices. It has not been checked against the text of the standard or the AES70 compliance tool.
+The controller has been checked against `anyway-control-device`, and read-only with `anyway-control` against the public AES70 test devices. It has not been checked against the text of the standard or the AES70 compliance tool.
 
-Draws on: [crates/aes70-controller/README.md](https://github.com/TheChaseFiore/primo-mobile/blob/main/crates/aes70-controller/README.md), [crates/aes70-net/README.md](https://github.com/TheChaseFiore/primo-mobile/blob/main/crates/aes70-net/README.md), [README.md](https://github.com/TheChaseFiore/primo-mobile/blob/main/README.md).
+Draws on: [crates/anyway-control-client/README.md](https://github.com/Anyway-Audio/anyway-control/blob/main/crates/anyway-control-client/README.md), [crates/anyway-control-net/README.md](https://github.com/Anyway-Audio/anyway-control/blob/main/crates/anyway-control-net/README.md), [README.md](https://github.com/Anyway-Audio/anyway-control/blob/main/README.md).

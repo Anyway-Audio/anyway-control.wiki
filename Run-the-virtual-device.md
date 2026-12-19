@@ -1,11 +1,11 @@
 # Run the virtual device
 
-`virtual-amp` is an example in `aes70-net`. It is a two-channel amplifier with a gain, a mute and a level sensor on each channel. It is the easiest way to see a device and try a controller.
+`virtual-amp` is an example in `anyway-control-net`. It is a two-channel amplifier with a gain, a mute and a level sensor on each channel. It is the easiest way to see a device and try a controller.
 
 ## Start it
 
 ```
-cargo run -p aes70-net --features device --example virtual-amp
+cargo run -p anyway-control-net --features device --example virtual-amp
 ```
 
 The usage line, from the source:
@@ -29,18 +29,18 @@ Stop it with Ctrl-C.
 Without `--bind`, the example listens on every IPv4 address. To keep it on one interface, give that address:
 
 ```
-cargo run -p aes70-net --features device --example virtual-amp -- --bind 192.0.2.10 --announce
+cargo run -p anyway-control-net --features device --example virtual-amp -- --bind 192.0.2.10 --announce
 ```
 
-Use your own address. Remember that there is no login. Who may connect is decided by the server's peer filter. In the unreleased code on the main branch, the default accepts only this machine and peers on the same local subnet as the address they connected to. The README lists this under "Changes since 0.1.0-alpha.6", A clone of main has it; the published alpha.6 crates do not.
+Use your own address. Remember that there is no login. Who may connect is decided by the server's peer filter. The default accepts only this machine and peers on the same local subnet as the address they connected to (from `0.1.0-alpha.7`). See [Serve a device](Serve-a-device).
 
 ## Find it from another machine
 
 With `--announce`, other machines on the same network can find it:
 
 ```
-cargo run -p oca -- browse
-cargo run -p oca -- info "Virtual Amp"
+cargo run -p anyway-control-cli -- browse
+cargo run -p anyway-control-cli -- info "Virtual Amp"
 ```
 
 Discovery has been run on loopback and against a simulated engine only. It has not been tried with a real network's other responders (Bonjour, Avahi), several interfaces, or IPv6 (not supported).
@@ -55,6 +55,6 @@ Root  OcaBlock  #100
     Level  OcaLevelSensor  #4099
 ```
 
-This is the shape `oca tree` prints, from the oca README. Object numbers in your run may differ. The level sensor's reading changes ten times a second.
+This is the shape `anyway-control tree` prints, from the `anyway-control` README. Object numbers in your run may differ. The level sensor's reading changes ten times a second.
 
-Draws on: [README.md](https://github.com/TheChaseFiore/primo-mobile/blob/main/README.md), [tools/oca/README.md](https://github.com/TheChaseFiore/primo-mobile/blob/main/tools/oca/README.md), [crates/aes70-net/README.md](https://github.com/TheChaseFiore/primo-mobile/blob/main/crates/aes70-net/README.md), [crates/aes70-net/examples/virtual-amp.rs](https://github.com/TheChaseFiore/primo-mobile/blob/main/crates/aes70-net/examples/virtual-amp.rs).
+Draws on: [README.md](https://github.com/Anyway-Audio/anyway-control/blob/main/README.md), [tools/anyway-control-cli/README.md](https://github.com/Anyway-Audio/anyway-control/blob/main/tools/anyway-control-cli/README.md), [crates/anyway-control-net/README.md](https://github.com/Anyway-Audio/anyway-control/blob/main/crates/anyway-control-net/README.md), [crates/anyway-control-net/examples/virtual-amp.rs](https://github.com/Anyway-Audio/anyway-control/blob/main/crates/anyway-control-net/examples/virtual-amp.rs).
