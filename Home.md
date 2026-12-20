@@ -4,6 +4,8 @@ Anyway Control is AES70 (OCA) device control, written in Rust. AES70 is the Audi
 
 It has a device side (to build an AES70 device), a controller side (to control one), a command-line controller called `anyway-control`, and a small control web page.
 
+> **Looking to install something and route audio?** As a user you want **Anyway Route**: one command on a Raspberry Pi, Linux or a Mac gives you a routing page for your AES67 and Dante devices. See [Install Anyway Route](https://github.com/Anyway-Audio/anyway-route/wiki/Getting-started). This project is a library and developer tools underneath it.
+
 ## Who it is for
 
 - Developers building an AES70 device in Rust.
