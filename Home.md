@@ -4,7 +4,9 @@ Anyway Control is AES70 (OCA) in Rust: the open standard for reading and changin
 
 > **Want to route audio from a web page?** Install [Anyway Route](https://github.com/Anyway-Audio/anyway-route/wiki/Getting-started). It uses this project underneath.
 
-**Newest release: 0.1.0-beta.7**, as nine crates on crates.io. Any beta may change the API.
+**Newest release: 0.1.0-beta.8**, as nine crates on crates.io. Any beta may change the API.
+
+> **Updating does not protect anything by itself.** This release has [secure control](Secure-control), which lets only approved controllers change a device. It is off by default, nobody outside the project has reviewed it, and **Anyway Route does not use it yet**. Anyone on your network can still change an Anyway Route computer.
 
 ## Start here
 
@@ -17,7 +19,8 @@ Anyway Control is AES70 (OCA) in Rust: the open standard for reading and changin
 | Build an AES70 device | [Serve a device](Serve-a-device) |
 | Write a controller | [Write a controller](Use-the-controller-crate) |
 | Control from a web page | [Control it from the web page](Control-it-from-the-web-page) |
-| Build an NMOS node | [NMOS in your program](NMOS-in-your-program) |
+| Build an NMOS node, or try an NMOS registry | [NMOS in your program](NMOS-in-your-program) |
+| Let only approved controllers change a device | [Secure control](Secure-control) |
 | Fix a problem | [Troubleshooting](Troubleshooting), [FAQ](FAQ) |
 | Look up a word | [Glossary](Concepts) |
 | See what has been tested | [Compatibility](Compatibility) |
@@ -26,9 +29,9 @@ Anyway Control is AES70 (OCA) in Rust: the open standard for reading and changin
 
 ## Read this before you rely on it
 
-- **There is no login and no encryption.** Anyone who can reach a device built on these crates can control it. Use a network you trust.
+- **There is no login and no encryption, unless a program is built with [secure control](Secure-control) and its owner turns it on.** Otherwise anyone who can reach a device built on these crates can control it. Use a network you trust. No Anyway program has secure control yet.
 - No maker's AES70 device or controller has been tried yet. See [Compatibility](Compatibility).
-- Nothing has run on Windows.
+- On Windows only the automatic tests have run.
 
 This project is independent. It is not affiliated with or endorsed by the OCA Alliance or the Audio Engineering Society.
 

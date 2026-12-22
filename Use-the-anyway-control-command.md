@@ -6,7 +6,7 @@ There is no ready-made program yet. Build it from the repository, with Rust 1.95
 
 ```
 git clone https://github.com/Anyway-Audio/anyway-control && cd anyway-control
-git checkout v0.1.0-beta.7
+git checkout v0.1.0-beta.8
 cargo install --path tools/anyway-control-cli --locked
 ```
 
@@ -35,7 +35,7 @@ An object is a role path from the root block, with roles joined by `/`, for exam
 | `anyway-control call <device> <object> <method> [inputs...]` | Call a method and print its outputs |
 | `anyway-control watch <device> [object]` | Print the current values, then every change |
 
-Every command takes `--json`. `info`, `tree`, `get`, `set` and `call` take `--timeout <seconds>` (default 5). `watch` takes `--count <n>`, `--timeout <seconds>` and `--retry`.
+Every command takes `--json`. `info`, `tree`, `get`, `set` and `call` take `--timeout <seconds>` (default 5). `watch` takes `--count <n>`, `--timeout <seconds>` and `--retry`. It also prints a line that begins with `#` when values cannot be trusted for a while: another controller holds a lock, or notifications are off.
 
 Examples against the virtual amplifier:
 

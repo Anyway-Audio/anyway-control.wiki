@@ -2,10 +2,8 @@
 
 **None of this is in a release.** Some of it is written and waiting, some is being written. It may change or be dropped. There are no dates.
 
-- **Secure control.** Pair a controller with a device once. After that only approved keys can change it, with roles for who may do what.
-- **NMOS registry.** An IS-04 registry in Rust, and more of the NMOS family.
-- **Notifications that carry an exception,** so a controller learns why a subscription ended.
-- **A smaller load for web pages:** files a browser already holds are not sent again.
+- **[Secure control](Secure-control) in the programs.** The library has it. `anyway-control`, the example amplifier, web pages and Anyway Route do not yet.
+- **More of the NMOS family.**
 - **A compliance switch,** the same one as in the other products.
 
 What is out now: [CHANGELOG](https://github.com/Anyway-Audio/anyway-control/blob/main/CHANGELOG.md). Every product's plan: [roadmap](https://anyway.audio/roadmap/).

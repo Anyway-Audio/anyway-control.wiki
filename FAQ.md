@@ -16,7 +16,7 @@ If the amplifier speaks AES70, probably. No maker's device has been tried. See [
 Not yet. It is built from the repository.
 
 **Is it safe on my network?**
-Only on one you trust. There is no login and no encryption.
+Only on one you trust. As delivered there is no login and no encryption. A program can be built with [secure control](Secure-control). It is new, off by default, and nobody outside has reviewed it.
 
 **Can it run on a small device?**
 The cores need no operating system. They build for a Cortex-M4F, and have not been run on one.

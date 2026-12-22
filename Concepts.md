@@ -32,6 +32,8 @@ The words of AES70, in plain language. Words of network audio in general are in 
 
 **Keep-alive.** A message that shows a connection is still alive. If a controller stops, the device lets its session go.
 
+**Pairing.** Approving a controller once, so that a device knows its key afterwards. See [Secure control](Secure-control).
+
 **Lock.** A controller can lock an object so that others cannot change it.
 
 **Mirror.** A live local copy of a device's object tree and watched values, kept up to date by notifications. The controller crate has one. It reconnects by itself.

@@ -15,9 +15,8 @@ The code came first from the class model and from public implementations. The te
 
 | Point | Anyway Control |
 |---|---|
-| Secure connections, logins | Not built |
+| AES70's own secure sessions | Not built. [Secure control](Secure-control) is our own, and off by default |
 | OCP.1 over UDP | Not built. UDP carries Lightweight notifications only (8.4.3.1.3) |
-| Notifications that carry an exception | Never sent |
 | Protocol version in a message | Any but zero is accepted |
 | Unknown extra parameters | Skipped, not refused |
 | An array with no stated size | Written last in a message only. The standard gives no way to know its length |

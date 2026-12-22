@@ -14,6 +14,7 @@
 - [Write a controller](Use-the-controller-crate)
 - [From a web page](Control-it-from-the-web-page)
 - [NMOS in your program](NMOS-in-your-program)
+- [Secure control](Secure-control)
 
 **Help**
 

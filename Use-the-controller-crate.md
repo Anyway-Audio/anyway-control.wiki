@@ -1,10 +1,10 @@
 # Write a controller
 
-Connect to an AES70 device, read it, change it, and follow what others change. The examples were compiled against 0.1.0-beta.7. The first was run against the amplifier of [Serve a device](Serve-a-device).
+Connect to an AES70 device, read it, change it, and follow what others change. The examples were compiled against 0.1.0-beta.8. The first was run against the amplifier of [Serve a device](Serve-a-device).
 
 ```
-cargo add anyway-control-client@=0.1.0-beta.7
-cargo add anyway-control-net@=0.1.0-beta.7 --features controller
+cargo add anyway-control-client@=0.1.0-beta.8
+cargo add anyway-control-net@=0.1.0-beta.8 --features controller
 cargo add tokio --features full
 ```
 
@@ -33,7 +33,7 @@ It prints `(-6.0, -80.0, 12.0)`: the gain, its least and its most. Then one line
 
 ## Find a device by name
 
-Add `anyway-control-discovery@=0.1.0-beta.7 --features net`:
+Add `anyway-control-discovery@=0.1.0-beta.8 --features net`:
 
 ```rust
 use anyway_control_discovery::net::anyway_dns::driver::MdnsConfig;
@@ -66,6 +66,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 - Find objects by role (`"Ch 1/Gain"`), not by number. Numbers belong to one device.
 - Read back what you set. A device may limit it.
 - Expect a refusal. Every call can answer with an error.
+- When a device ends a session or a subscription itself, it now tells the controller first (an exception notification). The `mirror` subscribes again by itself, and marks the values `Stale` until then.
 
 ## Over WebSocket, or TLS
 
