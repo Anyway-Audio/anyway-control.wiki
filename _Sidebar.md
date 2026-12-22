@@ -1,27 +1,34 @@
 **[Anyway Control](Home)**
 
-- [Home](Home)
+**Start**
+
 - [Getting started](Getting-started)
+- [The virtual device](Run-the-virtual-device)
+- [The anyway-control command](Use-the-anyway-control-command)
+- [Other makers' AES70 devices](Other-makers-AES70-devices)
 
-**How-to**
+**Developers**
 
-- [Run the virtual device](Run-the-virtual-device)
-- [Control it from the web page](Control-it-from-the-web-page)
-- [Use the anyway-control command](Use-the-anyway-control-command)
-- [Use the controller crate](Use-the-controller-crate)
+- [Pick a crate](Pick-a-crate)
 - [Serve a device](Serve-a-device)
+- [Write a controller](Use-the-controller-crate)
+- [From a web page](Control-it-from-the-web-page)
+- [NMOS in your program](NMOS-in-your-program)
 
 **Help**
 
-- [Troubleshooting and FAQ](Troubleshooting-and-FAQ)
-- [Concepts](Concepts)
+- [Troubleshooting](Troubleshooting)
+- [FAQ](FAQ)
+- [Glossary](Concepts)
+
+**Facts**
+
+- [Compatibility](Compatibility)
+- [Standards and departures](Standards-and-departures)
+- [In development](In-development)
+- [Help wanted, contributing](Contributing-and-help-wanted)
 
 **The family**
 
-- [How the three fit together](How-the-three-fit-together)
-
-**Project**
-
-- [Contributing and help wanted](Contributing-and-help-wanted)
-- [Repository](https://github.com/Anyway-Audio/anyway-control)
-- [Reference docs](https://github.com/Anyway-Audio/anyway-control/blob/main/docs/README.md)
+- [How the products fit together](https://github.com/Anyway-Audio/anyway-route/wiki/How-the-products-fit-together)
+- [Stream](https://github.com/Anyway-Audio/anyway-stream/wiki) · [Route](https://github.com/Anyway-Audio/anyway-route/wiki) · [Clock](https://github.com/Anyway-Audio/anyway-clock/wiki)

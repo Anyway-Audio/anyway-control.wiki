@@ -1,6 +1,6 @@
-# Control it from the web page
+# Control it from a web page
 
-The virtual amplifier can serve a small control page. It shows the device's identity, one strip per channel with a level meter, a gain slider and a mute button, and the connection state.
+Anyway Route's routing page is a full example of AES70 in a browser. This page shows a small one: the virtual amplifier can serve a small control page. It shows the device's identity, one strip per channel with a level meter, a gain slider and a mute button, and the connection state.
 
 The page is plain HTML, CSS and one JavaScript module. The AES70 work is done by `anyway-control-web`, a WebAssembly engine.
 
@@ -51,5 +51,3 @@ This is a rule of the page, not security. Anyone on the network can control the 
 ## Use the engine in your own page
 
 `anyway-control-web` wraps the controller core in a `Session` with no I/O and no clock, and an `Engine` that puts it behind a JSON API for JavaScript. With the `wasm` feature it is a WebAssembly module exporting `Engine`. The README of the crate says the page's own WebSocket glue is not part of it. The example page's `page.mjs` shows one way.
-
-Draws on: [crates/anyway-control-net/examples/virtual-amp-page/README.md](https://github.com/Anyway-Audio/anyway-control/blob/main/crates/anyway-control-net/examples/virtual-amp-page/README.md), [crates/anyway-control-web/README.md](https://github.com/Anyway-Audio/anyway-control/blob/main/crates/anyway-control-web/README.md), [README.md](https://github.com/Anyway-Audio/anyway-control/blob/main/README.md).

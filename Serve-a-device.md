@@ -1,47 +1,72 @@
 # Serve a device
 
-`anyway-control-device` is the device side of AES70: an object tree, the sessions of controllers (subscriptions, keep-alives, locks), and ready-made blocks, managers and controls such as gain, mute and level sensor. It has no networking. `anyway-control-net` serves a device over TCP.
+Make your program an AES70 device that any controller can read and change. The examples were compiled and run against 0.1.0-beta.7.
 
-The easiest model is the `virtual-amp` example. See [Run the virtual device](Run-the-virtual-device) and read its source, `crates/anyway-control-net/examples/virtual-amp.rs`.
+```
+cargo add anyway-control-device@=0.1.0-beta.7
+cargo add anyway-control-net@=0.1.0-beta.7 --features device
+cargo add tokio --features full
+```
 
-## The smallest server
-
-From the `anyway-control-net` README:
+## A two-channel amplifier
 
 ```rust
-use anyway_control_device::{Device, DeviceInfo, Limits};
+use anyway_control_device::controls::{Gain, Mute};
+use anyway_control_device::{Block, Device, DeviceInfo, Limits};
 use anyway_control_net::device::serve_tcp;
 
-let mut info = DeviceInfo::default();
-info.name = "Amp 1".into();
-let device = Device::new(info, Limits::default());
-// Port 0: the system chooses; 65000 is the usual OCP.1 port.
-let (server, handle) = serve_tcp(device, "127.0.0.1:0").await?;
-println!("serving on {}", server.local_addr());
-tokio::spawn(server.run());
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let mut info = DeviceInfo::default();
+    info.manufacturer = "Example Audio".into();
+    info.model = "Two-channel amp".into();
+    info.name = "Amp 1".into();
+    let mut device = Device::new(info, Limits::default());
+    for channel in ["Ch 1", "Ch 2"] {
+        let block = device.add(device.root(), channel, Block::new())?;
+        device.add(block, "Gain", Gain::new("Gain", -80.0..=12.0, 0.0))?;
+        device.add(block, "Mute", Mute::new("Mute", false))?;
+    }
+    let (server, _handle) = serve_tcp(device, "127.0.0.1:65000").await?;
+    println!("serving on {}", server.local_addr());
+    server.run().await?;
+    Ok(())
+}
 ```
 
-Add controls with `device.add(device.root(), "Gain", Gain::new(...))`, as in the controller crate's README. For several listeners (IPv4 and IPv6, for example) use `Server::builder(device)`.
-
-Enable the feature:
+Run it, then look at it:
 
 ```
-cargo add anyway-control-device@=0.1.0-alpha.10
-cargo add anyway-control-net@=0.1.0-alpha.10 --features device
+$ anyway-control tree 127.0.0.1:65000
+(no role)  OcaBlock  #100
+  Ch 1  OcaBlock  #4096
+    Gain  OcaGain  #4097
+    Mute  OcaMute  #4098
+  Ch 2  OcaBlock  #4099
+    Gain  OcaGain  #4100
+    Mute  OcaMute  #4101
 ```
+
+## React to a change, or make one
+
+`serve_tcp` gives back a handle. Your program reaches the device through it. A change made with `Device::with` is told to every controller that subscribed. The [device README](https://github.com/Anyway-Audio/anyway-control/blob/main/crates/anyway-control-device/README.md) shows this, and how to write an object of your own.
+
+## The port
+
+AES70 allows TCP ports 49152 to 65535 only, and the crate refuses others. 65000 is usual. Port 0 picks a free one in that range.
 
 ## Who may connect
 
-The default peer filter (`PeerFilter::LocalSubnets`) accepts loopback peers and peers on the subnet of the address the connection arrived at. `PeerFilter::Any` accepts everyone. It also has per-session access levels, so a session can be read-only. By default every session is full.
+- **By default:** this computer, and its own subnet.
+- `PeerFilter::Any` lets everyone in.
+- `network_access(Access::ReadOnly)` lets others read but not change.
 
-The filter keeps out the rest of the world, not a neighbour. A host on the same network can forge a source address. This is not authentication.
+This is a filter, not a login. A neighbour on the network can fake an address. Never put a device on the internet. More: [Trust and security](https://github.com/Anyway-Audio/anyway-control/blob/main/docs/trust-and-security.md).
 
-## Discovery
+## Announce it
 
-`anyway-control-discovery` (published from `0.1.0-alpha.8`) announces a device by DNS-SD, with feature `net`, over the multicast DNS engine of `anyway-dns`. IPv4 only. Run so far against a simulated engine and on loopback.
+A device is not announced unless you ask. With `anyway-control-discovery` and its feature `net`, `Announcement::start` announces it by multicast DNS and says goodbye when dropped. The [discovery README](https://github.com/Anyway-Audio/anyway-control/blob/main/crates/anyway-control-discovery/README.md#the-network-side-feature-net) has the example.
 
-## What is missing
+## A bigger example
 
-See the crate READMEs' "What is not there" sections: [anyway-control-device](https://github.com/Anyway-Audio/anyway-control/blob/main/crates/anyway-control-device/README.md), [anyway-control-net](https://github.com/Anyway-Audio/anyway-control/blob/main/crates/anyway-control-net/README.md).
-
-Draws on: [crates/anyway-control-net/README.md](https://github.com/Anyway-Audio/anyway-control/blob/main/crates/anyway-control-net/README.md), [crates/anyway-control-device/README.md](https://github.com/Anyway-Audio/anyway-control/blob/main/crates/anyway-control-device/README.md), [README.md](https://github.com/Anyway-Audio/anyway-control/blob/main/README.md).
+`virtual-amp` adds level meters, WebSocket and a web page: [The virtual device](Run-the-virtual-device).

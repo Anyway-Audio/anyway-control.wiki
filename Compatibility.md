@@ -1,0 +1,21 @@
+# Compatibility
+
+**Who tested:** every result is our own. Nobody else has sent a report yet. When one comes, it will be marked "reported".
+
+| What | Status | Seen |
+|---|---|---|
+| AES70py controlling our device | Tested | In every automatic test run |
+| Our controller reading the public AES70 test devices | Tested | Read only |
+| Our controller and an Anyway Route engine | Tested | Inside one computer |
+| A maker's AES70 device | No | |
+| A maker's AES70 controller | No | |
+| Finding devices, beside Avahi on Linux | Tested | Once, by cable |
+| Finding devices, on a Mac, on Wi-Fi | No | |
+| The example web page in Firefox | Partly | Seen, not used by a person |
+| The example web page in Chrome, Safari, on a phone | No | |
+| Eight hours without a break | Tested | Inside one computer, on an earlier version |
+| Linux, macOS | Tested | In every automatic test run |
+| Windows | No | Never built or run |
+| A microcontroller | No | It builds for a Cortex-M4F. It has not run on one |
+
+What we would like to hear about: [Help wanted](Contributing-and-help-wanted). Every product in one table: [anyway.audio/compatibility](https://anyway.audio/compatibility/).

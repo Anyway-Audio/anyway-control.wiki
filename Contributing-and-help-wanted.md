@@ -1,30 +1,21 @@
-# Contributing and help wanted
-
-## Contributing
-
-Read [CONTRIBUTING.md](https://github.com/Anyway-Audio/anyway-control/blob/main/CONTRIBUTING.md) first. It covers the licence (AGPL-3.0-or-later from 0.1.0-alpha.7; MPL 2.0 before), the contributor licence agreement ([CLA.md](https://github.com/Anyway-Audio/anyway-control/blob/main/CLA.md), signed once by adding your GitHub login to `CLA-SIGNATURES`), signing your commits off, not copying code from other AES70 implementations or text from the standard, and the check to run before a pull request:
-
-```
-scripts/check.sh
-```
-
-The model file the generator needs is not committed. CONTRIBUTING says where to put it and where to get it.
+# Help wanted, contributing
 
 ## Help wanted
 
-The full list is [docs/help-wanted.md](https://github.com/Anyway-Audio/anyway-control/blob/main/docs/help-wanted.md); [docs/what-exists.md](https://github.com/Anyway-Audio/anyway-control/blob/main/docs/what-exists.md) and the crate READMEs' "What is not there" sections list what is missing. The README's sponsoring section says the project wants hardware to test against: AES70 devices, and AES67 devices, from more makers than the few on the maintainer's bench.
+We cannot try these. Your report helps, working or not:
 
-Reports that would help most, from the list:
+- **A maker's AES70 device.** Send what `anyway-control info` and `tree` print, and what a change did.
+- **A maker's AES70 controller,** with our `virtual-amp` or an Anyway Route computer.
+- **The example page** in Chrome, Safari, or on a phone.
+- **Finding devices** beside a Mac, or on Wi-Fi.
+- **Windows.**
 
-- A real AES70 device, or another controller, tried against the crates, working or not.
-- A check against the text of the standard, or the AES70 compliance tool.
-- Browsers other than headless Firefox, and a phone, for the control page.
-- Discovery on a real network with other responders.
+The list: [docs/help-wanted.md](https://github.com/Anyway-Audio/anyway-control/blob/main/docs/help-wanted.md). Send it as [an issue](https://github.com/Anyway-Audio/anyway-control/issues). Remove serial numbers, addresses and names you want to keep private.
 
-Open an issue and say what you ran.
+## Code
+
+Outside code contributions are on hold until the contributor licence agreement is final. Issues, ideas and reports are welcome now. When it opens: [CONTRIBUTING.md](https://github.com/Anyway-Audio/anyway-control/blob/main/CONTRIBUTING.md).
 
 ## Security
 
-Report a vulnerability privately, as [SECURITY.md](https://github.com/Anyway-Audio/anyway-control/blob/main/SECURITY.md) says. Do not open a public issue.
-
-Draws on: [CONTRIBUTING.md](https://github.com/Anyway-Audio/anyway-control/blob/main/CONTRIBUTING.md), [SECURITY.md](https://github.com/Anyway-Audio/anyway-control/blob/main/SECURITY.md), [docs/help-wanted.md](https://github.com/Anyway-Audio/anyway-control/blob/main/docs/help-wanted.md).
+Report a weakness privately: [SECURITY.md](https://github.com/Anyway-Audio/anyway-control/blob/main/SECURITY.md).

@@ -1,6 +1,6 @@
-# Concepts
+# Glossary
 
-A plain-language glossary for someone new to AES70 and to audio over IP.
+The words of AES70, in plain language. Words of network audio in general are in the [shared glossary](https://github.com/Anyway-Audio/anyway-stream/wiki/Concepts).
 
 **AES70.** A standard from the Audio Engineering Society for controlling and monitoring networked audio devices. It says how a program (a controller) can ask a device what it has and change it. It does not carry audio. Audio is carried by something else, such as AES67.
 
@@ -44,6 +44,4 @@ A plain-language glossary for someone new to AES70 and to audio over IP.
 
 **Provisional.** A word in the READMEs for a rule that rests on a thin source and still needs checking against the standard.
 
-**AES67.** A different standard, for the audio itself. See the [Anyway Stream wiki](https://github.com/Anyway-Audio/anyway-stream/wiki) and [How the three fit together](How-the-three-fit-together).
-
-Draws on: [README.md](https://github.com/Anyway-Audio/anyway-control/blob/main/README.md), [tools/anyway-control-cli/README.md](https://github.com/Anyway-Audio/anyway-control/blob/main/tools/anyway-control-cli/README.md), [crates/anyway-control-client/README.md](https://github.com/Anyway-Audio/anyway-control/blob/main/crates/anyway-control-client/README.md). The definitions are plain wording, not quotations from the standard.
+**AES67.** A different standard, for the audio itself. See the [Anyway Stream wiki](https://github.com/Anyway-Audio/anyway-stream/wiki).

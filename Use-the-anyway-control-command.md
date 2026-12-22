@@ -1,20 +1,23 @@
-# Use the anyway-control command
+# The anyway-control command
 
 `anyway-control` is a command-line AES70 controller built on `anyway-control-client`. It reads a device's identity and object tree, gets and sets properties, calls methods, watches changes, and lists devices announced on the local network.
 
-It is built from the repository and not published (the package is `anyway-control-cli`). It was called `oca` before the rename. Where Anyway Stream's `anyway` command is installed, `anyway control info ...` runs the same program.
+There is no ready-made program yet. Build it from the repository, with Rust 1.95 or later:
 
 ```
-cargo build -p anyway-control-cli
-cargo run -p anyway-control-cli -- info 127.0.0.1:65000
+git clone https://github.com/Anyway-Audio/anyway-control && cd anyway-control
+git checkout v0.1.0-beta.7
+cargo install --path tools/anyway-control-cli --locked
 ```
+
+Where Anyway Stream's `anyway` command is installed too, `anyway control info ...` runs the same program.
 
 ## Naming a device
 
 - `host:port` or `tcp://host:port`. AES70 devices often listen on 65000.
 - `ws://host[:port][/path]`: OCP.1 over a WebSocket, to a device's web listener. `wss://` is not supported (no TLS).
 - The device's name, as `anyway-control browse` lists it (for example `"Virtual Amp"`), found by DNS-SD. An address without a port, such as `192.0.2.10`, is a usage error. `--instance NAME` forces a name lookup.
-- `--no-mdns` (or the environment variable `ANYWAY_CONTROL_NO_MDNS`; the old name `OCA_NO_MDNS` is still read) never uses multicast DNS.
+- `--no-mdns` (or the environment variable `ANYWAY_CONTROL_NO_MDNS`) never uses multicast DNS.
 
 ## Naming an object
 
@@ -46,7 +49,7 @@ anyway-control watch 127.0.0.1:65000 --count 5
 
 ## Values
 
-Integers in decimal. Floats in their shortest form. `true` and `false`. Enum items by name (any case) or number. Lists as `[a, b]`, structs as `{a, b}`. Strings are given bare as a whole argument. The `anyway-control` README lists every form.
+Integers in decimal. Floats in their shortest form. `true` and `false`. Enum items by name (any case) or number. Lists as `[a, b]`, structs as `{a, b}`. Strings are given bare as a whole argument. With `--json`, enum items are numbers. The [README](https://github.com/Anyway-Audio/anyway-control/blob/main/tools/anyway-control-cli/README.md) lists every form.
 
 ## Exit codes
 
@@ -59,6 +62,4 @@ Integers in decimal. Floats in their shortest form. `true` and `false`. Enum ite
 
 ## A caution about other people's devices
 
-Do not send `set` or `call` to devices that are not yours. Reading with `info`, `tree`, `get` and `watch` is the read-only way to look.
-
-Draws on: [tools/anyway-control-cli/README.md](https://github.com/Anyway-Audio/anyway-control/blob/main/tools/anyway-control-cli/README.md).
+`set` and `call` change the device. Use them only on devices that are yours. `info`, `tree`, `get` and `watch` only read. See [Other makers' AES70 devices](Other-makers-AES70-devices).
