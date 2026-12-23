@@ -38,7 +38,7 @@ What it stops and what it does not, row by row: [the design](https://github.com/
 Add the feature `secure`:
 
 ```
-cargo add anyway-control-net@=0.1.0-beta.8 --features device,secure
+cargo add anyway-control-net@=0.1.0-beta.9 --features device,secure
 ```
 
-Use `Server::secured(device, security)` in place of `Server::open_to_everyone(device)`. A new `Security` is still open to everyone. It takes effect when the owner turns it on, with `Security::set_mode`. The [net README](https://github.com/Anyway-Audio/anyway-control/blob/main/crates/anyway-control-net/README.md) and [docs.rs](https://docs.rs/anyway-control-net/0.1.0-beta.8) have the rest.
+Use `Server::secured(device, security)` in place of `Server::open_to_everyone(device)`. A new `Security` is still open to everyone. It takes effect when the owner turns it on, with `Security::set_mode`. The [net README](https://github.com/Anyway-Audio/anyway-control/blob/main/crates/anyway-control-net/README.md) and [docs.rs](https://docs.rs/anyway-control-net/0.1.0-beta.9) have the rest.

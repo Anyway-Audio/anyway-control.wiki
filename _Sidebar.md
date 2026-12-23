@@ -11,6 +11,7 @@
 
 - [Pick a crate](Pick-a-crate)
 - [Serve a device](Serve-a-device)
+- [Level meters](Level-meters)
 - [Write a controller](Use-the-controller-crate)
 - [From a web page](Control-it-from-the-web-page)
 - [NMOS in your program](NMOS-in-your-program)

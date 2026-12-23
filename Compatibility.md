@@ -17,6 +17,7 @@
 | Linux, macOS | Tested | In every automatic test run |
 | Windows | Partly | The tests run there automatically. Never used with a real device |
 | [Secure control](Secure-control) | Partly | In automatic tests. No review by anyone outside |
+| [Level meters](Level-meters) | Partly | In automatic tests, and the example on that page. Not with another maker's controller |
 | The NMOS registry | Partly | The AMWA test tool's registry tests (IS-04-02), v1.0 to v1.3: no test fails |
 | A microcontroller | No | It builds for a Cortex-M4F. It has not run on one |
 

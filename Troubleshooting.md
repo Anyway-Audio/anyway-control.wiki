@@ -20,7 +20,7 @@
 | `Locked` | Another controller holds a lock. It ends when that controller leaves, or is silent for 5 minutes. `watch` prints `# locked by another controller` and `# lock ended` |
 | `PermissionDenied` | This session may only read |
 | `NotImplemented` | The device does not have that function |
-| cargo picks an old version, or none | Name it: `@=0.1.0-beta.8`. All Anyway Control crates must have one version |
+| cargo picks an old version, or none | Name it: `@=0.1.0-beta.9`. All Anyway Control crates must have one version |
 
 ## Still stuck
 

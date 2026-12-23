@@ -1,10 +1,10 @@
 # Serve a device
 
-Make your program an AES70 device that any controller can read and change. The examples were compiled and run against 0.1.0-beta.8.
+Make your program an AES70 device that any controller can read and change. The examples were compiled and run against 0.1.0-beta.9.
 
 ```
-cargo add anyway-control-device@=0.1.0-beta.8
-cargo add anyway-control-net@=0.1.0-beta.8 --features device
+cargo add anyway-control-device@=0.1.0-beta.9
+cargo add anyway-control-net@=0.1.0-beta.9 --features device
 cargo add tokio --features full
 ```
 
@@ -75,11 +75,17 @@ This is a filter, not a login. A neighbour on the network can fake an address. N
 - End a `Limits { .. }` with `..Limits::default()`: it has new fields.
 - A `match` on some enums needs a `_` arm.
 
+From 0.1.0-beta.8, nothing needs a change.
+
 The full list: [CHANGELOG](https://github.com/Anyway-Audio/anyway-control/blob/main/CHANGELOG.md).
 
 ## Announce it
 
 A device is not announced unless you ask. With `anyway-control-discovery` and its feature `net`, `Announcement::start` announces it by multicast DNS and says goodbye when dropped. The [discovery README](https://github.com/Anyway-Audio/anyway-control/blob/main/crates/anyway-control-discovery/README.md#the-network-side-feature-net) has the example.
+
+## Show sound levels
+
+A peak and an average level for each channel, ten times a second: [Level meters](Level-meters).
 
 ## A bigger example
 

@@ -1,25 +1,26 @@
 # Pick a crate
 
-For Rust programmers. Nine crates, all at 0.1.0-beta.8. Rust 1.95 or later.
+For Rust programmers. Nine crates, all at 0.1.0-beta.9. Rust 1.95 or later.
 
 | I want to | Crates | Page |
 |---|---|---|
 | Build a device | `anyway-control-device`, `anyway-control-net` | [Serve a device](Serve-a-device) |
+| Show a device's sound levels | `anyway-control-face` | [Level meters](Level-meters) |
 | Write a controller | `anyway-control-client`, `anyway-control-net` | [Write a controller](Use-the-controller-crate) |
 | Control from a web page | `anyway-control-web` | [From a web page](Control-it-from-the-web-page) |
 | Find devices by name | `anyway-control-discovery` | [Write a controller](Use-the-controller-crate#find-a-device-by-name) |
 | Build an NMOS node | `anyway-control-nmos` | [NMOS in your program](NMOS-in-your-program) |
 | Give a device the same objects as an Anyway device | `anyway-control-face` | [Its README](https://github.com/Anyway-Audio/anyway-control/blob/main/crates/anyway-control-face/README.md) |
-| Read or write the wire format only | `anyway-control-ocp1`, `anyway-control-model` | [docs.rs](https://docs.rs/anyway-control-ocp1/0.1.0-beta.8) |
+| Read or write the wire format only | `anyway-control-ocp1`, `anyway-control-model` | [docs.rs](https://docs.rs/anyway-control-ocp1/0.1.0-beta.9) |
 
 ## Add them
 
 Every crate pins the others to the same version, so name it, and move them all together:
 
 ```
-cargo add anyway-control-device@=0.1.0-beta.8
-cargo add anyway-control-client@=0.1.0-beta.8
-cargo add anyway-control-net@=0.1.0-beta.8 --features device,controller
+cargo add anyway-control-device@=0.1.0-beta.9
+cargo add anyway-control-client@=0.1.0-beta.9
+cargo add anyway-control-net@=0.1.0-beta.9 --features device,controller
 ```
 
 | Feature of `anyway-control-net` | Adds |

@@ -24,6 +24,8 @@ The words of AES70, in plain language. Words of network audio in general are in 
 
 **Property.** A value an object holds, such as a gain's level or a mute's state. Many have a getter and a setter. Some have limits (a gain's minimum and maximum).
 
+**Peak, RMS.** Two ways to state a level. The peak is the loudest sample in a short time. The RMS is a kind of average, closer to how loud it sounds.
+
 **Method.** An action you can call on an object, such as `GetGain` or `SetGain`.
 
 **Subscription and notification.** A controller can subscribe to an event, such as a property changing. The device then tells the controller when it happens, so the controller does not have to ask again and again. This is how a meter moves live.
