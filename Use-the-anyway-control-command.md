@@ -6,7 +6,7 @@ There is no ready-made program yet. Build it from the repository, with Rust 1.95
 
 ```
 git clone https://github.com/Anyway-Audio/anyway-control && cd anyway-control
-git checkout v0.1.0-beta.11
+git checkout v0.1.0-beta.12
 cargo install --path tools/anyway-control-cli --locked
 ```
 

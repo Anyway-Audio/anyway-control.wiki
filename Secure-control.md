@@ -28,7 +28,7 @@ Normally anyone who can reach a device can change it. With secure control, a dev
 
 - In the mode `Secure`, everyone else on the network can still **read**. The mode `SecureStrict` stops that too.
 - Any program on the device's own computer still counts as an admin.
-- A web page cannot be approved yet. From another computer it can only read.
+- A web page cannot be approved yet. From another computer it can only read. (0.1.0-beta.12 has the library's part for it, on both ends. No page uses it yet.)
 - It is our own addition. AES70's own secure sessions are not built, so other makers' controllers cannot use it.
 
 What it stops and what it does not, row by row: [the design](https://github.com/Anyway-Audio/anyway-control/blob/main/docs/design/secure-control.md). In short: [Trust and security](https://github.com/Anyway-Audio/anyway-control/blob/main/docs/trust-and-security.md).
@@ -38,7 +38,7 @@ What it stops and what it does not, row by row: [the design](https://github.com/
 Add the feature `secure`:
 
 ```
-cargo add anyway-control-net@=0.1.0-beta.11 --features device,secure
+cargo add anyway-control-net@=0.1.0-beta.12 --features device,secure
 ```
 
-Use `Server::secured(device, security)` in place of `Server::open_to_everyone(device)`. A new `Security` is still open to everyone. It takes effect when the owner turns it on, with `Security::set_mode`. The [net README](https://github.com/Anyway-Audio/anyway-control/blob/main/crates/anyway-control-net/README.md) and [docs.rs](https://docs.rs/anyway-control-net/0.1.0-beta.11) have the rest.
+Use `Server::secured(device, security)` in place of `Server::open_to_everyone(device)`. A new `Security` is still open to everyone. It takes effect when the owner turns it on, with `Security::set_mode`. The [net README](https://github.com/Anyway-Audio/anyway-control/blob/main/crates/anyway-control-net/README.md) and [docs.rs](https://docs.rs/anyway-control-net/0.1.0-beta.12) have the rest.

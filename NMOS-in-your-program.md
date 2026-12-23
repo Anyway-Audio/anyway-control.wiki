@@ -5,7 +5,7 @@
 > Want an NMOS node to run, not to write? See [Anyway Route: NMOS](https://github.com/Anyway-Audio/anyway-route/wiki/NMOS).
 
 ```
-cargo add anyway-control-nmos@=0.1.0-beta.11
+cargo add anyway-control-nmos@=0.1.0-beta.12
 cargo add serde_json
 ```
 
@@ -19,14 +19,14 @@ cargo add serde_json
 | `is08` | Channel mapping (IS-08): which input channel feeds which output channel |
 | `is09` | System settings (IS-09): serve them, or read them at start |
 | `ncp` | Status monitoring (IS-12, BCP-008), with the feature `is12`: how each receiver and sender is doing |
-| `controller` | The other side, with the feature `controller`: follow what is on the network, and connect it. [Not finished](#connect-other-makers-devices-not-finished) |
+| `controller` | The other side, with the feature `controller`: follow what is on the network, and connect it. [Try it from a terminal](#a-controller-for-a-terminal) |
 | `api::Api` | Answers the requests of the Node API and the Connection API |
 | `registry::Registry` | A registry (IS-04 v1.0 to v1.3), with the feature `registry`: nodes register, controllers ask what is there |
 | `registration::Registrar` | Registers with a registry, keeps the heartbeat, moves to the next registry |
 
 ## Schedule a change
 
-Compiled and run against 0.1.0-beta.11:
+Compiled and run against 0.1.0-beta.12:
 
 ```rust
 use anyway_control_nmos::is05::{
@@ -67,7 +67,7 @@ assert!(!sender.locked());
 
 New in 0.1.0-beta.9. A receiver can say what it takes: the format, the channels, the rate, the packet time. NMOS calls this receiver capabilities, BCP-004-01. `bcp004` writes that, and checks a stream against it.
 
-Compiled and run against 0.1.0-beta.11:
+Compiled and run against 0.1.0-beta.12:
 
 ```rust
 use anyway_control_nmos::bcp004::{evaluate, ConstraintSet, StreamParams, Verdict};
@@ -117,19 +117,46 @@ New in 0.1.0-beta.11, in the library. Anyway Route does not serve them yet.
 - **Channel mapping (IS-08):** a control system reads and changes which input channel feeds which output channel. `is08::ChannelMapping` answers it, and checks every limit your device states.
 - **System settings (IS-09):** settings for the whole plant, in one place. `is09::handle` serves them, `is09::Reader` reads them at start. To try it, start the registry below with `--system FILE`: [what goes in the file](https://github.com/Anyway-Audio/anyway-control/blob/main/docs/nmos-registry.md#the-system-api-is-09).
 
-## Connect other makers' devices: not finished
+## A controller for a terminal
 
-The feature `controller` is the side that patches: a live copy of what a registry or a device holds, and `Take`, which changes many receivers at once and says which of them really changed.
+New in 0.1.0-beta.12: `anyway-nmos-control` finds the registry, lists the senders and receivers, and connects them. **It is in the source, not a package yet.** With Rust 1.95 or later:
 
-> **Do not build the controls of a live system on it yet.** Two gaps are known:
->
-> - It goes by a device's address, and does not ask who answers there. If another device has taken that address, and has a receiver with the same ID, that one is changed instead.
-> - It does not stop when a receiver has another name, or belongs to another device, than the person was shown.
->
-> The next release asks before every change. `Operation::new` and `Take::new` will change for that.
+```
+git clone https://github.com/Anyway-Audio/anyway-control && cd anyway-control
+git checkout v0.1.0-beta.12
+cargo run -p anyway-nmos-control -- list
+cargo run -p anyway-nmos-control -- connect "Amp 1/In 1" Mic
+```
 
-- It has no network code. Your program brings the HTTP and the WebSocket connections.
-- It has been tried on one computer only, never with another maker's device.
+Without a command, it asks for one after the other:
+
+| Command | What it does |
+|---|---|
+| `list`, `watch` | Shows what is there, or what changes |
+| `connect RECEIVER SENDER` | Connects one, now |
+| `hold RECEIVER SENDER` | Notes a change. Nothing is sent |
+| `take now` | Sends everything held |
+| `take 5` | The same, to switch together 5 seconds from now |
+| `undo` | Puts back what the last take or connect did, but not what somebody else has changed since |
+
+- **It asks a device who it is before it changes it.** If anything is not as you saw it, it sends nothing and says so.
+- **Done means done.** It reads the device again, and names each one that did not change.
+- **Ctrl-C** during a take cancels what is not due yet.
+
+> **Try it on your devices before a show.** It has run with our own engines and with made-up devices only, never with another maker's. It has no login and no encryption. Do you have several registries, or strangers on the network? Name yours: `--registry 192.0.2.50:8010`.
+
+Every command and limit: [docs/nmos-controller.md](https://github.com/Anyway-Audio/anyway-control/blob/v0.1.0-beta.12/docs/nmos-controller.md).
+
+**In your own program:** the rules are the feature `controller` of `anyway-control-nmos`. The network code is `anyway-control-nmos-net`, which is not on crates.io yet.
+
+## Update to 0.1.0-beta.12
+
+Two things break, for programs that use these features:
+
+| Feature | What changed | What to do |
+|---|---|---|
+| `controller` | The last argument of `Operation::new`, `Take::new` and `compare` is `&dyn Now`, no longer a function | Pass `&AsHeld { held, peers }`: `held` is your mirror or all sources, `peers` the filter of addresses that may be called. For anything else, implement `Now`. Both are in `controller::connect` |
+| `is12` | `ncp::monitor::Observation` has a new field, `taken` | Give it a count of the activations, also of those that changed nothing. With a constant, only those that change something are seen |
 
 ## Update from 0.1.0-beta.7: a security fix
 
@@ -140,13 +167,13 @@ Before, a web page of any site, open in a browser on your network, could change 
 > **Do you run the registry of 0.1.0-beta.8 or 0.1.0-beta.9? Update it.** One client that may register could make it use up the computer's memory. This is fixed in 0.1.0-beta.10.
 >
 > - **The program, from a checkout:** stop it, run `git fetch --tags`, then the last two lines below.
-> - **Your own program, with the crate's feature `registry`:** change the version to 0.1.0-beta.11 and build again. Nothing else changes.
+> - **Your own program, with the crate's feature `registry`:** change the version to 0.1.0-beta.12 and build again. Nothing else changes.
 
 It is a program in the repository, not on crates.io. With Rust 1.95 or later:
 
 ```
 git clone https://github.com/Anyway-Audio/anyway-control && cd anyway-control
-git checkout v0.1.0-beta.11
+git checkout v0.1.0-beta.12
 cargo run -p anyway-nmos-registry -- --listen 127.0.0.1:8010
 ```
 

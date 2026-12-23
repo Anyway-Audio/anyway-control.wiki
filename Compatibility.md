@@ -21,7 +21,7 @@
 | The NMOS registry | Partly | The AMWA test tool's registry tests (IS-04-02), v1.0 to v1.3: 268 pass, none fails |
 | NMOS status monitoring (IS-12, BCP-008) | Partly | The AMWA test tool against our example device: 118 pass, none fails, 19 could not be tested. Not with another maker's controller |
 | NMOS channel mapping (IS-08), system settings (IS-09) | Partly | Inside one computer |
-| Connecting other makers' NMOS devices | Partly | Inside one computer. [Not finished](NMOS-in-your-program#connect-other-makers-devices-not-finished) |
+| Connecting other makers' NMOS devices | Partly | [The controller](NMOS-in-your-program#a-controller-for-a-terminal), with our own engines and made-up devices. Never with another maker's device |
 | A microcontroller | No | It builds for a Cortex-M4F. It has not run on one |
 
 What we would like to hear about: [Help wanted](Contributing-and-help-wanted). Every product in short: [anyway.audio/compatibility](https://anyway.audio/compatibility/).

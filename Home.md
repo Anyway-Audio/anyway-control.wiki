@@ -4,12 +4,17 @@ Anyway Control is AES70 (OCA) in Rust: the open standard for reading and changin
 
 > **Want to route audio from a web page?** Install [Anyway Route](https://github.com/Anyway-Audio/anyway-route/wiki/Getting-started). It uses this project underneath.
 
-**Newest release: 0.1.0-beta.11**, as nine crates on crates.io. Any beta may change the API. Nothing breaks between 0.1.0-beta.8 and this one: change the version and build again.
+**Newest release: 0.1.0-beta.12**, as nine crates on crates.io. Any beta may change the API.
 
-> **Good reasons to update to 0.1.0-beta.11,** if you built a device with these crates:
+> **New: an NMOS controller for a terminal.** It lists the devices on a network, connects many at once, and can undo it. It is in the source, not a package yet. [Try it](NMOS-in-your-program#a-controller-for-a-terminal).
 >
-> - A device that was flooded with traffic could drop controllers that had kept in touch. It no longer does, but for one rare case that we know of.
-> - One client could slow every controller of a device by sending pings without end. It is now cut off.
+> **Two things break,** both in `anyway-control-nmos` and in features that are off by default: `controller` and `is12`. [What to change](NMOS-in-your-program#update-to-010-beta12). Otherwise, change the version and build again.
+
+> **Good reasons to update,** if you built a device with these crates:
+>
+> - When a device ends a connection, the other side now learns why. Before, the reason was often lost, on Windows most of all. New in 0.1.0-beta.12.
+> - A device that was flooded with traffic could drop controllers that had kept in touch. From 0.1.0-beta.11 it does not, but for one rare case that we know of.
+> - One client could slow every controller of a device by sending pings without end. It is cut off from 0.1.0-beta.11.
 > - Do you run the NMOS registry of 0.1.0-beta.9 or older? One client could use up the computer's memory. [How to update](NMOS-in-your-program#try-the-registry).
 
 > **Updating does not protect anything by itself.** Anyway Control has [secure control](Secure-control), which lets only approved controllers change a device. It is off by default, nobody outside the project has reviewed it, and **Anyway Route does not use it yet**. Anyone on your network can still change an Anyway Route computer.
@@ -26,7 +31,7 @@ Anyway Control is AES70 (OCA) in Rust: the open standard for reading and changin
 | Show a device's sound levels | [Level meters](Level-meters) |
 | Write a controller | [Write a controller](Use-the-controller-crate) |
 | Control from a web page | [Control it from the web page](Control-it-from-the-web-page) |
-| Build an NMOS node, show its health, or try an NMOS registry | [NMOS in your program](NMOS-in-your-program) |
+| Connect NMOS devices, build an NMOS node, or try a registry | [NMOS in your program](NMOS-in-your-program) |
 | Let only approved controllers change a device | [Secure control](Secure-control) |
 | Fix a problem | [Troubleshooting](Troubleshooting), [FAQ](FAQ) |
 | Look up a word | [Glossary](Concepts) |
