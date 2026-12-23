@@ -18,7 +18,7 @@
 | Windows | Partly | The tests run there automatically. Never used with a real device |
 | [Secure control](Secure-control) | Partly | In automatic tests. No review by anyone outside |
 | [Level meters](Level-meters) | Partly | In automatic tests, and the example on that page. Not with another maker's controller |
-| The NMOS registry | Partly | The AMWA test tool's registry tests (IS-04-02), v1.0 to v1.3: no test fails |
+| The NMOS registry | Partly | The AMWA test tool's registry tests (IS-04-02), v1.0 to v1.3: 268 pass, none fails |
 | A microcontroller | No | It builds for a Cortex-M4F. It has not run on one |
 
-What we would like to hear about: [Help wanted](Contributing-and-help-wanted). Every product in one table: [anyway.audio/compatibility](https://anyway.audio/compatibility/).
+What we would like to hear about: [Help wanted](Contributing-and-help-wanted). Every product in short: [anyway.audio/compatibility](https://anyway.audio/compatibility/).
