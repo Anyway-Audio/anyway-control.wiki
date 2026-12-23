@@ -4,9 +4,9 @@ Anyway Control is AES70 (OCA) in Rust: the open standard for reading and changin
 
 > **Want to route audio from a web page?** Install [Anyway Route](https://github.com/Anyway-Audio/anyway-route/wiki/Getting-started). It uses this project underneath.
 
-**Newest release: 0.1.0-beta.9**, as nine crates on crates.io. Any beta may change the API. Nothing breaks between 0.1.0-beta.8 and this one: change the version and build again.
+**Newest release: 0.1.0-beta.10**, as nine crates on crates.io. Any beta may change the API. Nothing breaks between 0.1.0-beta.8 and this one: change the version and build again.
 
-> **Do you run `anyway-nmos-registry` from a checkout? Update it.** One client could use up its memory. This is fixed in 0.1.0-beta.9. [How to update](NMOS-in-your-program#try-the-registry).
+> **Do you run `anyway-nmos-registry` from a checkout? Update it.** One client could use up the computer's memory. This is fixed in 0.1.0-beta.10. The same goes for a program of yours that uses `anyway-control-nmos` with the feature `registry`. [How to update](NMOS-in-your-program#try-the-registry).
 
 > **Updating does not protect anything by itself.** Anyway Control has [secure control](Secure-control), which lets only approved controllers change a device. It is off by default, nobody outside the project has reviewed it, and **Anyway Route does not use it yet**. Anyone on your network can still change an Anyway Route computer.
 

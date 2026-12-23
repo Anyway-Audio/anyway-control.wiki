@@ -5,7 +5,7 @@
 > Want an NMOS node to run, not to write? See [Anyway Route: NMOS](https://github.com/Anyway-Audio/anyway-route/wiki/NMOS).
 
 ```
-cargo add anyway-control-nmos@=0.1.0-beta.9
+cargo add anyway-control-nmos@=0.1.0-beta.10
 cargo add serde_json
 ```
 
@@ -22,7 +22,7 @@ cargo add serde_json
 
 ## Schedule a change
 
-Compiled and run against 0.1.0-beta.9:
+Compiled and run against 0.1.0-beta.10:
 
 ```rust
 use anyway_control_nmos::is05::{
@@ -63,7 +63,7 @@ assert!(!sender.locked());
 
 New in 0.1.0-beta.9. A receiver can say what it takes: the format, the channels, the rate, the packet time. NMOS calls this receiver capabilities, BCP-004-01. `bcp004` writes that, and checks a stream against it.
 
-Compiled and run against 0.1.0-beta.9:
+Compiled and run against 0.1.0-beta.10:
 
 ```rust
 use anyway_control_nmos::bcp004::{evaluate, ConstraintSet, StreamParams, Verdict};
@@ -102,13 +102,16 @@ Before, a web page of any site, open in a browser on your network, could change 
 
 ## Try the registry
 
-> **Do you have a checkout of 0.1.0-beta.8? Update it.** A client that sent pings and never read the answers could make the registry use up the computer's memory. This is fixed in 0.1.0-beta.9. Stop the registry, then run `git fetch --tags`, and the last two lines below. The crates on crates.io did not have this fault.
+> **Do you run the registry of 0.1.0-beta.8 or 0.1.0-beta.9? Update it.** One client that may register could make it use up the computer's memory. This is fixed in 0.1.0-beta.10.
+>
+> - **The program, from a checkout:** stop it, run `git fetch --tags`, then the last two lines below.
+> - **Your own program, with the crate's feature `registry`:** change the version to 0.1.0-beta.10 and build again. Nothing else changes.
 
 It is a program in the repository, not on crates.io. With Rust 1.95 or later:
 
 ```
 git clone https://github.com/Anyway-Audio/anyway-control && cd anyway-control
-git checkout v0.1.0-beta.9
+git checkout v0.1.0-beta.10
 cargo run -p anyway-nmos-registry -- --listen 127.0.0.1:8010
 ```
 
@@ -118,7 +121,18 @@ Then, in a second terminal, ask it for its nodes:
 curl http://127.0.0.1:8010/x-nmos/query/v1.3/nodes
 ```
 
-It answers `[]` until a node registers. **It has no login and no encryption.** It keeps everything in memory, so a restart empties it, and nodes register again. Every flag: [docs/nmos-registry.md](https://github.com/Anyway-Audio/anyway-control/blob/main/docs/nmos-registry.md).
+It answers `[]` until a node registers. **It has no login and no encryption.** It keeps everything in memory, so a restart empties it, and nodes register again.
+
+How much it holds at most:
+
+| | For everything | For one resource |
+|---|---|---|
+| As text | 64 MiB | 256 KiB |
+| In memory | 512 MiB | 4 MiB |
+
+When it is full, it answers 503. One resource that is too large gets 413. In our test, 1,500 nodes with 51,000 resources in all took 325 MB. In your own program you can set the memory limits: `Config::max_held_bytes` and `Config::max_resource_held_bytes`.
+
+Every flag: [docs/nmos-registry.md](https://github.com/Anyway-Audio/anyway-control/blob/main/docs/nmos-registry.md).
 
 ## You bring
 

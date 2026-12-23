@@ -12,6 +12,7 @@
 | WebSocket answers 403 | Use the device's private address or its `.local` name. A public name, or a page from another site, is refused |
 | A program with many connections is refused | One address may hold 4 sessions, from 0.1.0-beta.8. Raise `Limits::max_sessions_per_address` in the device if controllers share an address |
 | NMOS answers 403, 400 or 415 | From 0.1.0-beta.8 a change needs a known `Host`, an allowed `Origin`, and `Content-Type: application/json` |
+| The NMOS registry answers 503, or 413 | It is full, or one resource is too large. [How much it holds](NMOS-in-your-program#try-the-registry) |
 | WebSocket answers 503 | The device is busy |
 | WebSocket answers 404 | Wrong path |
 | `wss://` fails | There is no TLS |
@@ -20,7 +21,7 @@
 | `Locked` | Another controller holds a lock. It ends when that controller leaves, or is silent for 5 minutes. `watch` prints `# locked by another controller` and `# lock ended` |
 | `PermissionDenied` | This session may only read |
 | `NotImplemented` | The device does not have that function |
-| cargo picks an old version, or none | Name it: `@=0.1.0-beta.9`. All Anyway Control crates must have one version |
+| cargo picks an old version, or none | Name it: `@=0.1.0-beta.10`. All Anyway Control crates must have one version |
 
 ## Still stuck
 

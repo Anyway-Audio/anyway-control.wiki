@@ -6,7 +6,7 @@ Start an example device and control it, on one computer. You need Rust 1.95 or l
 
 ```
 git clone https://github.com/Anyway-Audio/anyway-control && cd anyway-control
-git checkout v0.1.0-beta.9
+git checkout v0.1.0-beta.10
 ```
 
 ## 2. Start the example amplifier
