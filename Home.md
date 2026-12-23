@@ -4,9 +4,13 @@ Anyway Control is AES70 (OCA) in Rust: the open standard for reading and changin
 
 > **Want to route audio from a web page?** Install [Anyway Route](https://github.com/Anyway-Audio/anyway-route/wiki/Getting-started). It uses this project underneath.
 
-**Newest release: 0.1.0-beta.10**, as nine crates on crates.io. Any beta may change the API. Nothing breaks between 0.1.0-beta.8 and this one: change the version and build again.
+**Newest release: 0.1.0-beta.11**, as nine crates on crates.io. Any beta may change the API. Nothing breaks between 0.1.0-beta.8 and this one: change the version and build again.
 
-> **Do you run `anyway-nmos-registry` from a checkout? Update it.** One client could use up the computer's memory. This is fixed in 0.1.0-beta.10. The same goes for a program of yours that uses `anyway-control-nmos` with the feature `registry`. [How to update](NMOS-in-your-program#try-the-registry).
+> **Good reasons to update to 0.1.0-beta.11,** if you built a device with these crates:
+>
+> - A device that was flooded with traffic could drop controllers that had kept in touch. It no longer does, but for one rare case that we know of.
+> - One client could slow every controller of a device by sending pings without end. It is now cut off.
+> - Do you run the NMOS registry of 0.1.0-beta.9 or older? One client could use up the computer's memory. [How to update](NMOS-in-your-program#try-the-registry).
 
 > **Updating does not protect anything by itself.** Anyway Control has [secure control](Secure-control), which lets only approved controllers change a device. It is off by default, nobody outside the project has reviewed it, and **Anyway Route does not use it yet**. Anyone on your network can still change an Anyway Route computer.
 
@@ -22,7 +26,7 @@ Anyway Control is AES70 (OCA) in Rust: the open standard for reading and changin
 | Show a device's sound levels | [Level meters](Level-meters) |
 | Write a controller | [Write a controller](Use-the-controller-crate) |
 | Control from a web page | [Control it from the web page](Control-it-from-the-web-page) |
-| Build an NMOS node, or try an NMOS registry | [NMOS in your program](NMOS-in-your-program) |
+| Build an NMOS node, show its health, or try an NMOS registry | [NMOS in your program](NMOS-in-your-program) |
 | Let only approved controllers change a device | [Secure control](Secure-control) |
 | Fix a problem | [Troubleshooting](Troubleshooting), [FAQ](FAQ) |
 | Look up a word | [Glossary](Concepts) |

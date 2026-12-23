@@ -20,13 +20,13 @@ A block called `Meters`, with:
 Two inputs, with a fixed level in place of real audio.
 
 ```
-cargo add anyway-control-device@=0.1.0-beta.10
-cargo add anyway-control-face@=0.1.0-beta.10
-cargo add anyway-control-net@=0.1.0-beta.10 --features device
+cargo add anyway-control-device@=0.1.0-beta.11
+cargo add anyway-control-face@=0.1.0-beta.11
+cargo add anyway-control-net@=0.1.0-beta.11 --features device
 cargo add tokio --features full
 ```
 
-Compiled and run against 0.1.0-beta.10:
+Compiled and run against 0.1.0-beta.11:
 
 ```rust
 use std::time::{Duration, Instant};

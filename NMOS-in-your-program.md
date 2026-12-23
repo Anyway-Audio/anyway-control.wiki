@@ -5,7 +5,7 @@
 > Want an NMOS node to run, not to write? See [Anyway Route: NMOS](https://github.com/Anyway-Audio/anyway-route/wiki/NMOS).
 
 ```
-cargo add anyway-control-nmos@=0.1.0-beta.10
+cargo add anyway-control-nmos@=0.1.0-beta.11
 cargo add serde_json
 ```
 
@@ -16,13 +16,17 @@ cargo add serde_json
 | Resources | IS-04 v1.3 nodes, devices, sources, flows, senders and receivers, as the exact JSON |
 | `is05` | Staging and activating connections, IS-05 v1.1 and v1.2 |
 | `bcp004` | Receiver capabilities (BCP-004-01): what a receiver takes, and whether a stream fits |
+| `is08` | Channel mapping (IS-08): which input channel feeds which output channel |
+| `is09` | System settings (IS-09): serve them, or read them at start |
+| `ncp` | Status monitoring (IS-12, BCP-008), with the feature `is12`: how each receiver and sender is doing |
+| `controller` | The other side, with the feature `controller`: follow what is on the network, and connect it. [Not finished](#connect-other-makers-devices-not-finished) |
 | `api::Api` | Answers the requests of the Node API and the Connection API |
 | `registry::Registry` | A registry (IS-04 v1.0 to v1.3), with the feature `registry`: nodes register, controllers ask what is there |
 | `registration::Registrar` | Registers with a registry, keeps the heartbeat, moves to the next registry |
 
 ## Schedule a change
 
-Compiled and run against 0.1.0-beta.10:
+Compiled and run against 0.1.0-beta.11:
 
 ```rust
 use anyway_control_nmos::is05::{
@@ -63,7 +67,7 @@ assert!(!sender.locked());
 
 New in 0.1.0-beta.9. A receiver can say what it takes: the format, the channels, the rate, the packet time. NMOS calls this receiver capabilities, BCP-004-01. `bcp004` writes that, and checks a stream against it.
 
-Compiled and run against 0.1.0-beta.10:
+Compiled and run against 0.1.0-beta.11:
 
 ```rust
 use anyway_control_nmos::bcp004::{evaluate, ConstraintSet, StreamParams, Verdict};
@@ -96,6 +100,37 @@ There are three answers, not two. **`Unknown` is not a yes:** something in the r
 
 You give it the stream's values. It does not read them from a stream description (SDP). Anyway Route's own receivers do not state their capabilities yet.
 
+## Show how a device is doing
+
+New in 0.1.0-beta.11. Each receiver and each sender gets a status monitor, and a control system reads it (IS-12, with BCP-008). **What your device does not measure is never shown as healthy.**
+
+- The feature `is12` holds the model and the messages, with no sockets.
+- The feature `is12-net` adds the WebSocket connections, on your own listener. It needs tokio.
+- A control system may only read, unless your program lets it do more.
+
+With AMWA's test tool, our example device passes 118 tests of IS-12 and fails none. 19 could not be tested, mostly parts it does not have. This is in the library: **Anyway Route does not serve it yet.** How it works, and every result: [docs/design/nmos-is12.md](https://github.com/Anyway-Audio/anyway-control/blob/main/docs/design/nmos-is12.md).
+
+## Channel mapping and system settings
+
+New in 0.1.0-beta.11, in the library. Anyway Route does not serve them yet.
+
+- **Channel mapping (IS-08):** a control system reads and changes which input channel feeds which output channel. `is08::ChannelMapping` answers it, and checks every limit your device states.
+- **System settings (IS-09):** settings for the whole plant, in one place. `is09::handle` serves them, `is09::Reader` reads them at start. To try it, start the registry below with `--system FILE`: [what goes in the file](https://github.com/Anyway-Audio/anyway-control/blob/main/docs/nmos-registry.md#the-system-api-is-09).
+
+## Connect other makers' devices: not finished
+
+The feature `controller` is the side that patches: a live copy of what a registry or a device holds, and `Take`, which changes many receivers at once and says which of them really changed.
+
+> **Do not build the controls of a live system on it yet.** Two gaps are known:
+>
+> - It goes by a device's address, and does not ask who answers there. If another device has taken that address, and has a receiver with the same ID, that one is changed instead.
+> - It does not stop when a receiver has another name, or belongs to another device, than the person was shown.
+>
+> The next release asks before every change. `Operation::new` and `Take::new` will change for that.
+
+- It has no network code. Your program brings the HTTP and the WebSocket connections.
+- It has been tried on one computer only, never with another maker's device.
+
 ## Update from 0.1.0-beta.7: a security fix
 
 Before, a web page of any site, open in a browser on your network, could change a node through its NMOS interface. (Anyway Route refuses pages from other sites in its own code, in 0.1.0-beta.3 too.) Now every request is checked first. Your program must pass on the request's `Host`, `Origin` and `Content-Type`, or every change is refused. Build requests with `Request::new` and its `with_` methods. If a node is reached by a DNS name, list it with `Api::set_host_names`.
@@ -105,13 +140,13 @@ Before, a web page of any site, open in a browser on your network, could change 
 > **Do you run the registry of 0.1.0-beta.8 or 0.1.0-beta.9? Update it.** One client that may register could make it use up the computer's memory. This is fixed in 0.1.0-beta.10.
 >
 > - **The program, from a checkout:** stop it, run `git fetch --tags`, then the last two lines below.
-> - **Your own program, with the crate's feature `registry`:** change the version to 0.1.0-beta.10 and build again. Nothing else changes.
+> - **Your own program, with the crate's feature `registry`:** change the version to 0.1.0-beta.11 and build again. Nothing else changes.
 
 It is a program in the repository, not on crates.io. With Rust 1.95 or later:
 
 ```
 git clone https://github.com/Anyway-Audio/anyway-control && cd anyway-control
-git checkout v0.1.0-beta.10
+git checkout v0.1.0-beta.11
 cargo run -p anyway-nmos-registry -- --listen 127.0.0.1:8010
 ```
 
@@ -138,4 +173,4 @@ Every flag: [docs/nmos-registry.md](https://github.com/Anyway-Audio/anyway-contr
 
 The HTTP listener and client, multicast DNS, timers, and the decision who may connect. There is no TLS and no authorization in it.
 
-Not there: IS-08, IS-10, IS-12, and a node for IS-04 before v1.3. In full: [the README](https://github.com/Anyway-Audio/anyway-control/blob/main/crates/anyway-control-nmos/README.md#what-it-does-not-do).
+Not there: IS-10 (logins), and a node for IS-04 before v1.3. In full: [the README](https://github.com/Anyway-Audio/anyway-control/blob/main/crates/anyway-control-nmos/README.md#what-it-does-not-do).

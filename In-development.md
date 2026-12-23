@@ -4,7 +4,9 @@
 
 - **[Secure control](Secure-control) in the programs.** The library has it. `anyway-control`, the example amplifier, web pages and Anyway Route do not yet.
 - **Level meters on Anyway Route's page.** The library [has them](Level-meters). The page does not show them yet. They are planned for Anyway Route's next beta.
-- **More of the NMOS family.**
+- **Connecting other makers' NMOS devices.** The library has [a first part](NMOS-in-your-program#connect-other-makers-devices-not-finished), with two known gaps. Next: it asks who a device is before every change, and gets network code of its own.
+- **NMOS status, channel mapping and system settings in Anyway Route.** The library [has them](NMOS-in-your-program#show-how-a-device-is-doing). Anyway Route does not serve them yet.
+- **Logins for NMOS** (IS-10).
 - **A compliance switch,** the same one as in the other products.
 
 ## Planned, not started

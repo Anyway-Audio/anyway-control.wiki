@@ -14,6 +14,8 @@
 | NMOS answers 403, 400 or 415 | From 0.1.0-beta.8 a change needs a known `Host`, an allowed `Origin`, and `Content-Type: application/json` |
 | The NMOS registry answers 503, or 413 | It is full, or one resource is too large. [How much it holds](NMOS-in-your-program#try-the-registry) |
 | WebSocket answers 503 | The device is busy |
+| WebSocket closes with 1008 | Too many pings or empty messages. Ten a second is fine |
+| A controller is dropped though it kept in touch | A fault of 0.1.0-beta.10 and older, when the device is flooded. Update the device |
 | WebSocket answers 404 | Wrong path |
 | `wss://` fails | There is no TLS |
 | The example page shows only help | Build it first: [From a web page](Control-it-from-the-web-page) |
@@ -21,7 +23,7 @@
 | `Locked` | Another controller holds a lock. It ends when that controller leaves, or is silent for 5 minutes. `watch` prints `# locked by another controller` and `# lock ended` |
 | `PermissionDenied` | This session may only read |
 | `NotImplemented` | The device does not have that function |
-| cargo picks an old version, or none | Name it: `@=0.1.0-beta.10`. All Anyway Control crates must have one version |
+| cargo picks an old version, or none | Name it: `@=0.1.0-beta.11`. All Anyway Control crates must have one version |
 
 ## Still stuck
 
