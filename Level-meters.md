@@ -4,7 +4,7 @@ For Rust programmers who build an AES70 device. New in 0.1.0-beta.9, in `anyway-
 
 Your device measures the level of its channels. `Meters` shows those levels to every AES70 controller, with the standard's own objects.
 
-> **Anyway Route's page does not show levels yet.** This is the library only. The page's meters are planned for Anyway Route's next beta.
+> **To see it at work,** open the page of Anyway Route 0.1.0-beta.5: it shows [live levels](https://github.com/Anyway-Audio/anyway-route/wiki/Use-the-routing-page#levels) with these objects.
 
 ## What a controller sees
 

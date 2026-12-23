@@ -160,7 +160,7 @@ Two things break, for programs that use these features:
 
 ## Update from 0.1.0-beta.7: a security fix
 
-Before, a web page of any site, open in a browser on your network, could change a node through its NMOS interface. (Anyway Route refuses pages from other sites in its own code, in 0.1.0-beta.3 too.) Now every request is checked first. Your program must pass on the request's `Host`, `Origin` and `Content-Type`, or every change is refused. Build requests with `Request::new` and its `with_` methods. If a node is reached by a DNS name, list it with `Api::set_host_names`.
+Before, a web page of any site, open in a browser on your network, could change a node through its NMOS interface. (Anyway Route refuses pages from other sites in its own code, in 0.1.0-beta.3 and later.) Now every request is checked first. Your program must pass on the request's `Host`, `Origin` and `Content-Type`, or every change is refused. Build requests with `Request::new` and its `with_` methods. If a node is reached by a DNS name, list it with `Api::set_host_names`.
 
 ## Try the registry
 
