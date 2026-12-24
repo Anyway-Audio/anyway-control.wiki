@@ -4,7 +4,6 @@
 
 - **[Secure control](Secure-control) in the programs.** The library has it. `anyway-control`, the example amplifier, web pages and Anyway Route do not yet. From 0.1.0-beta.12 the library can carry it to a web page too, but no page uses it.
 - **The NMOS controller as a package.** Today [you build it from the source](NMOS-in-your-program#a-controller-for-a-terminal).
-- **NMOS status, channel mapping and system settings in Anyway Route.** The library [has them](NMOS-in-your-program#show-how-a-device-is-doing). Anyway Route does not serve them yet.
 - **Logins for NMOS** (IS-10).
 - **A compliance switch for all of it,** the same one as in the other products. The NMOS controller has it already: `--conformance strict`.
 

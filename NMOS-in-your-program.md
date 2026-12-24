@@ -108,11 +108,11 @@ New in 0.1.0-beta.11. Each receiver and each sender gets a status monitor, and a
 - The feature `is12-net` adds the WebSocket connections, on your own listener. It needs tokio.
 - A control system may only read, unless your program lets it do more.
 
-With AMWA's test tool, our example device passes 118 tests of IS-12 and fails none. 19 could not be tested, mostly parts it does not have. This is in the library: **Anyway Route does not serve it yet.** How it works, and every result: [docs/design/nmos-is12.md](https://github.com/Anyway-Audio/anyway-control/blob/main/docs/design/nmos-is12.md).
+With AMWA's test tool, our example device passes 118 tests of IS-12 and fails none. 19 could not be tested, mostly parts it does not have. Anyway Route serves it from 0.1.0-beta.6. How it works, and every result: [docs/design/nmos-is12.md](https://github.com/Anyway-Audio/anyway-control/blob/main/docs/design/nmos-is12.md).
 
 ## Channel mapping and system settings
 
-New in 0.1.0-beta.11, in the library. Anyway Route does not serve them yet.
+New in 0.1.0-beta.11. Anyway Route has them from 0.1.0-beta.6.
 
 - **Channel mapping (IS-08):** a control system reads and changes which input channel feeds which output channel. `is08::ChannelMapping` answers it, and checks every limit your device states.
 - **System settings (IS-09):** settings for the whole plant, in one place. `is09::handle` serves them, `is09::Reader` reads them at start. To try it, start the registry below with `--system FILE`: [what goes in the file](https://github.com/Anyway-Audio/anyway-control/blob/main/docs/nmos-registry.md#the-system-api-is-09).

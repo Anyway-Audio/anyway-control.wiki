@@ -9,7 +9,7 @@ What Anyway Control implements, and where it departs. **Nobody has certified it,
 | AES70, 2018 editions | Not a target. Older controllers can mostly read a device |
 | AMWA IS-04 v1.3, IS-05 v1.1 and v1.2 | Implements the node's side, for audio over RTP. See [NMOS in your program](NMOS-in-your-program) |
 | Finding an NMOS registry (IS-04, Discovery) | Implements it, through the DNS server and by multicast, with one departure: a registry that the DNS server names comes first, whatever the priorities. `--conformance strict` undoes that. [The statement](https://github.com/Anyway-Audio/anyway-control/blob/v0.1.0-beta.12/docs/conformance/nmos.md), for this one part: 4 yes, 1 partly, 1 no |
-| AMWA IS-08, IS-09, IS-12 with BCP-008 | Implements them in the library, from 0.1.0-beta.11. No Anyway program serves IS-08 or IS-12 yet |
+| AMWA IS-08, IS-09, IS-12 with BCP-008 | Implements them in the library, from 0.1.0-beta.11. Anyway Route serves IS-08 and IS-12 from 0.1.0-beta.6 |
 
 The code came first from the class model and from public implementations. The text of the 2024 standard was read against it afterwards, and the gaps found were fixed in 0.1.0-beta.3 and later.
 
