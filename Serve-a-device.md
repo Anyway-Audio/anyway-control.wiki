@@ -3,8 +3,8 @@
 Make your program an AES70 device that any controller can read and change. The examples were compiled and run against 0.1.0-beta.12.
 
 ```
-cargo add anyway-control-device@=0.1.0-beta.12
-cargo add anyway-control-net@=0.1.0-beta.12 --features device
+cargo add anyway-control-device@=0.1.0-beta.13
+cargo add anyway-control-net@=0.1.0-beta.13 --features device
 cargo add tokio --features full
 ```
 

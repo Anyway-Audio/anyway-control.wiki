@@ -4,11 +4,11 @@ Anyway Control is AES70 (OCA) in Rust: the open standard for reading and changin
 
 > **Want to route audio from a web page?** Install [Anyway Route](https://github.com/Anyway-Audio/anyway-route/wiki/Getting-started). It uses this project underneath.
 
-**Newest release: 0.1.0-beta.12**, as nine crates on crates.io. Any beta may change the API.
+**Newest release: 0.1.0-beta.13**, as nine crates on crates.io. Any beta may change the API.
 
-> **New: an NMOS controller for a terminal.** It lists the devices on a network, connects many at once, and can undo it. It is in the source, not a package yet. [Try it](NMOS-in-your-program#a-controller-for-a-terminal).
+> **New: the three programs to download,** for Linux, macOS and Windows: `anyway-control`, `anyway-nmos-control` and `anyway-nmos-registry`. [Download](Download). A take of many receivers now works on real devices too: 15 or more from one device used to be left undone.
 >
-> **Two things break,** both in `anyway-control-nmos` and in features that are off by default: `controller` and `is12`. [What to change](NMOS-in-your-program#update-to-010-beta12). Otherwise, change the version and build again.
+> **One thing breaks,** in a test helper: `VirtualEngine` (crate `anyway-control-face`, feature `engine`) has a new field, `output_groups`. Give it `output_groups: Vec::new()`, or end the literal with `..Default::default()`. Otherwise, change the version and build again. (0.1.0-beta.12 broke two things in `anyway-control-nmos`: [what to change](NMOS-in-your-program#update-to-010-beta12).)
 
 > **Good reasons to update,** if you built a device with these crates:
 >

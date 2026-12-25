@@ -13,7 +13,7 @@ No. They do not speak AES70.
 If the amplifier speaks AES70, probably. No maker's device has been tried. See [Other makers' AES70 devices](Other-makers-AES70-devices).
 
 **Can I install the `anyway-control` command without Rust?**
-Not yet. It is built from the repository.
+Yes, from 0.1.0-beta.13: [Download](Download). It is not signed.
 
 **Is it safe on my network?**
 Only on one you trust. As delivered there is no login and no encryption. A program can be built with [secure control](Secure-control). It is new, off by default, and nobody outside has reviewed it.

@@ -2,11 +2,11 @@
 
 `anyway-control` is a command-line AES70 controller built on `anyway-control-client`. It reads a device's identity and object tree, gets and sets properties, calls methods, watches changes, and lists devices announced on the local network.
 
-There is no ready-made program yet. Build it from the repository, with Rust 1.95 or later:
+From 0.1.0-beta.13 there is a ready-made program: [Download](Download). Or build it from the repository, with Rust 1.95 or later:
 
 ```
 git clone https://github.com/Anyway-Audio/anyway-control && cd anyway-control
-git checkout v0.1.0-beta.12
+git checkout v0.1.0-beta.13
 cargo install --path tools/anyway-control-cli --locked
 ```
 

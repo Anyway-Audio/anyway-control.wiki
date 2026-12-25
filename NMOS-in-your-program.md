@@ -119,11 +119,11 @@ New in 0.1.0-beta.11. Anyway Route has them from 0.1.0-beta.6.
 
 ## A controller for a terminal
 
-New in 0.1.0-beta.12: `anyway-nmos-control` finds the registry, lists the senders and receivers, and connects them. **It is in the source, not a package yet.** With Rust 1.95 or later:
+New in 0.1.0-beta.12: `anyway-nmos-control` finds the registry, lists the senders and receivers, and connects them. **From 0.1.0-beta.13 it is a [download](Download).** Or build it, with Rust 1.95 or later:
 
 ```
 git clone https://github.com/Anyway-Audio/anyway-control && cd anyway-control
-git checkout v0.1.0-beta.12
+git checkout v0.1.0-beta.13
 cargo run -p anyway-nmos-control -- list
 cargo run -p anyway-nmos-control -- connect "Amp 1/In 1" Mic
 ```
@@ -145,7 +145,9 @@ Without a command, it asks for one after the other:
 
 > **Try it on your devices before a show.** It has run with our own engines and with made-up devices only, never with another maker's. It has no login and no encryption. Do you have several registries, or strangers on the network? Name yours: `--registry 192.0.2.50:8010`.
 
-Every command and limit: [docs/nmos-controller.md](https://github.com/Anyway-Audio/anyway-control/blob/v0.1.0-beta.12/docs/nmos-controller.md).
+Every command and limit: [docs/nmos-controller.md](https://github.com/Anyway-Audio/anyway-control/blob/v0.1.0-beta.13/docs/nmos-controller.md).
+
+New in 0.1.0-beta.13: a take of 15 or more receivers from one device works. A device that answers 503 (busy) is waited for, and at most five requests run at once to one address. Against five Anyway Route computers, takes of 10, 15, 30 and 50 receivers all changed every receiver.
 
 **In your own program:** the rules are the feature `controller` of `anyway-control-nmos`. The network code is `anyway-control-nmos-net`, which is not on crates.io yet.
 
@@ -173,7 +175,7 @@ It is a program in the repository, not on crates.io. With Rust 1.95 or later:
 
 ```
 git clone https://github.com/Anyway-Audio/anyway-control && cd anyway-control
-git checkout v0.1.0-beta.12
+git checkout v0.1.0-beta.13
 cargo run -p anyway-nmos-registry -- --listen 127.0.0.1:8010
 ```
 

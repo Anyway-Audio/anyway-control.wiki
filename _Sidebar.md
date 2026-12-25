@@ -4,6 +4,7 @@
 
 - [Getting started](Getting-started)
 - [The virtual device](Run-the-virtual-device)
+- [Download the programs](Download)
 - [The anyway-control command](Use-the-anyway-control-command)
 - [Other makers' AES70 devices](Other-makers-AES70-devices)
 

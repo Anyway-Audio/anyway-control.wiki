@@ -3,8 +3,8 @@
 Connect to an AES70 device, read it, change it, and follow what others change. The examples were compiled against 0.1.0-beta.12. The first was run against the amplifier of [Serve a device](Serve-a-device).
 
 ```
-cargo add anyway-control-client@=0.1.0-beta.12
-cargo add anyway-control-net@=0.1.0-beta.12 --features controller
+cargo add anyway-control-client@=0.1.0-beta.13
+cargo add anyway-control-net@=0.1.0-beta.13 --features controller
 cargo add tokio --features full
 ```
 
@@ -33,7 +33,7 @@ It prints `(-6.0, -80.0, 12.0)`: the gain, its least and its most. Then one line
 
 ## Find a device by name
 
-Add `anyway-control-discovery@=0.1.0-beta.12 --features net`:
+Add `anyway-control-discovery@=0.1.0-beta.13 --features net`:
 
 ```rust
 use anyway_control_discovery::net::anyway_dns::driver::MdnsConfig;
