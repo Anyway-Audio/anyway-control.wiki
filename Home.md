@@ -6,7 +6,7 @@ Anyway Control is AES70 (OCA) in Rust: the open standard for reading and changin
 
 **Newest release: 0.1.0-beta.13**, as nine crates on crates.io. Any beta may change the API.
 
-> **New: the three programs to download,** for Linux, macOS and Windows: `anyway-control`, `anyway-nmos-control` and `anyway-nmos-registry`. [Download](Download). A take of many receivers now works on real devices too: 15 or more from one device used to be left undone.
+> **New: the three programs to download,** for Linux, macOS and Windows: `anyway-control`, `anyway-nmos-control` and `anyway-nmos-registry`. [Download](Download). A take of 15 or more receivers from one device now works; it used to be left undone.
 >
 > **One thing breaks,** in a test helper: `VirtualEngine` (crate `anyway-control-face`, feature `engine`) has a new field, `output_groups`. Give it `output_groups: Vec::new()`, or end the literal with `..Default::default()`. Otherwise, change the version and build again. (0.1.0-beta.12 broke two things in `anyway-control-nmos`: [what to change](NMOS-in-your-program#update-to-010-beta12).)
 
